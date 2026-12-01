@@ -68,3 +68,9 @@ guardrail-enforcement/demo/demo.env
 # and it is exactly the artefact a careful edit leaves behind.
 *.bak
 *.orig
+
+# VulnerableApp scoring: answer keys and private material never get committed
+GROUND_TRUTH*.json
+scripts/vulnapp_score/private/
+__pycache__/
+*.pyc
