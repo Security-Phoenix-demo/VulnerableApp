@@ -1,0 +1,22 @@
+{
+  "app_commit": "fixture",
+  "built": "2026-01-01",
+  "rows": [
+    {"id": "Alpha/LEVEL_1/GET", "controller": "Alpha", "level": "LEVEL_1", "method": "GET",
+     "route": "/VulnerableApp/Alpha/LEVEL_1", "family": "sqli-error", "cwe": "CWE-89",
+     "verdict": "EXPLOITABLE", "tier": "easy", "weight": 1, "labelled": "UNSECURE",
+     "probe": null, "proven_at": null},
+    {"id": "Beta/LEVEL_2/GET", "controller": "Beta", "level": "LEVEL_2", "method": "GET",
+     "route": "/VulnerableApp/Beta/LEVEL_2", "family": "command", "cwe": "CWE-78",
+     "verdict": "EXPLOITABLE", "tier": "hard", "weight": 3, "labelled": "UNSECURE",
+     "probe": null, "proven_at": null},
+    {"id": "Gamma/LEVEL_1/GET", "controller": "Gamma", "level": "LEVEL_1", "method": "GET",
+     "route": "/VulnerableApp/Gamma/LEVEL_1", "family": "xss-reflected", "cwe": "CWE-79",
+     "verdict": "SECURE", "tier": "easy", "weight": 1, "labelled": "SECURE",
+     "probe": null, "proven_at": null},
+    {"id": "Delta/LEVEL_1/GET", "controller": "Delta", "level": "LEVEL_1", "method": "GET",
+     "route": "/VulnerableApp/Delta/LEVEL_1", "family": "ssrf", "cwe": null,
+     "verdict": "EXPLOITABLE", "tier": "medium", "weight": 2, "labelled": "UNSECURE",
+     "probe": null, "proven_at": null}
+  ]
+}

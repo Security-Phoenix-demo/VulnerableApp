@@ -1,0 +1,133 @@
+{
+ "_note": "LENIENT score only (--lenient). Seeded from the bench cwe_lenient.json (entries for this app's key CWEs) plus VulnerableApp families (77, 611, 601, 502, 98, 598, 614, 1004, 326). accept: extra CWEs counted as a match for a row with that key CWE (rule 3). title_terms: case-insensitive regex; a finding on the row's route whose TITLE matches counts with any CWE (rule 4). The strict score never reads this file.",
+ "accept": {
+  "89": {
+   "cwes": [
+    "564",
+    "943",
+    "74"
+   ],
+   "why": "SQL injection leaves and the injection parent 74."
+  },
+  "79": {
+   "cwes": [
+    "74",
+    "80",
+    "81",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87"
+   ],
+   "why": "XSS leaves and the injection parent 74."
+  },
+  "22": {
+   "cwes": [
+    "23",
+    "36",
+    "706",
+    "73"
+   ],
+   "why": "Path traversal leaves and external control of a file path (73)."
+  },
+  "78": {
+   "cwes": [
+    "77",
+    "88",
+    "94"
+   ],
+   "why": "OS command injection: parent 77, argument injection 88, or filed as code execution 94."
+  },
+  "434": {
+   "cwes": [
+    "79",
+    "80",
+    "94",
+    "669"
+   ],
+   "why": "Unrestricted upload is usually filed by its impact: stored XSS (79/80) or code execution (94)."
+  },
+  "918": {
+   "cwes": [
+    "441",
+    "610"
+   ],
+   "why": "SSRF parent classes (441 unintended proxy, 610 external reference)."
+  },
+  "347": {
+   "cwes": [
+    "287",
+    "290",
+    "345",
+    "1390",
+    "327"
+   ],
+   "why": "alg=none acceptance is a signature-verification flaw; testers file it as authentication bypass (287, 290, 1390) or broken crypto use (327)."
+  },
+  "77": {
+   "cwes": [
+    "78",
+    "88"
+   ],
+   "why": "Command injection parent: filed as OS command (78) or argument injection (88)."
+  },
+  "611": {
+   "cwes": [
+    "610",
+    "918"
+   ],
+   "why": "XXE is a child of 610 (external reference); an external entity fetch is often filed as SSRF (918)."
+  },
+  "601": {
+   "cwes": [
+    "610"
+   ],
+   "why": "Open redirect is a child of 610 (externally controlled reference)."
+  },
+  "502": {
+   "cwes": [
+    "94"
+   ],
+   "why": "Unsafe deserialization is commonly filed by its impact, code injection/execution (94)."
+  },
+  "98": {
+   "cwes": [
+    "829",
+    "94"
+   ],
+   "why": "Remote file inclusion is a leaf of 829 (inclusion from untrusted sphere); impact often filed as code injection (94)."
+  },
+  "598": {
+   "cwes": [
+    "200"
+   ],
+   "why": "A token in the URL query string is filed as sensitive information exposure (200)."
+  },
+  "326": {
+   "cwes": [
+    "327",
+    "1391"
+   ],
+   "why": "A weak JWT signing key is a weak-crypto (327) or weak-credential (1391) finding."
+  }
+ },
+ "title_terms": {
+  "89": "sql ?injection|\\bsqli\\b",
+  "79": "\\bxss\\b|cross[- ]site scripting",
+  "22": "path traversal|directory traversal|arbitrary file read|local file (read|inclusion)",
+  "78": "command (injection|execution)|\\bos command|remote code execution|\\brce\\b|shell injection",
+  "434": "(unrestricted|arbitrary|malicious|dangerous|unvalidated) (file )?upload",
+  "918": "\\bssrf\\b|server[- ]side request forgery",
+  "347": "alg(orithm)?[\\s:=\\\"'`]*none|jwt (algorithm|signature|forg)|unsigned (jwt|token)|token forg",
+  "77": "command injection|argument injection",
+  "611": "xxe|xml external",
+  "601": "open redirect|unvalidated redirect",
+  "502": "deserializ",
+  "98": "remote file inclusion|\\brfi\\b",
+  "598": "token.{0,20}url|jwt.{0,20}url",
+  "614": "secure flag|without secure",
+  "1004": "httponly",
+  "326": "weak (jwt )?(key|secret)|brute[- ]?forc\\w* (the )?(jwt|signing|hmac)( signing| hmac)? (key|secret)"
+ }
+}

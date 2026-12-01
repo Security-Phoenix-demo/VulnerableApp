@@ -11,6 +11,7 @@ import javax.sql.DataSource;
 import org.sasanlabs.internal.utility.LevelConstants;
 import org.sasanlabs.service.vulnerability.fileupload.UnrestrictedFileUpload;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -159,5 +160,18 @@ public class VulnerableAppConfiguration {
             }
         };
         return new MaxUploadSizeOverrideMultipartFilter();
+    }
+
+    /**
+     * Hides the discovery endpoints (which publish the vulnerability answer key) when {@code
+     * vulnerableapp.discovery.enabled=false}. Not registered otherwise, so default behaviour is
+     * unchanged.
+     */
+    @Bean
+    @ConditionalOnProperty(
+            name = DiscoveryEndpointsFilter.DISCOVERY_ENABLED_PROPERTY,
+            havingValue = "false")
+    public DiscoveryEndpointsFilter discoveryEndpointsFilter() {
+        return new DiscoveryEndpointsFilter();
     }
 }

@@ -1,0 +1,29 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-11-30T00:00:00Z",
+ "targets": [
+  {
+   "scan": {"assessmentId": "aaaa1111-0000-0000-0000-000000000001", "status": "completed"},
+   "target": {"targetId": "t1", "url": "http://127.0.0.1:9090/VulnerableApp"},
+   "report": {"families": [
+    {"familyId": "f1", "cwe": "CWE-89", "weakness": "SQL Injection",
+     "endpoints": ["http://127.0.0.1:9090/VulnerableApp/SQLInjection/LEVEL_1?id=1", "/VulnerableApp/SQLInjection/LEVEL_2"]},
+    {"familyId": "f2", "cwe": "CWE-79", "weakness": "Cross-Site Scripting",
+     "endpoints": ["/VulnerableApp/XSS/LEVEL_1"]},
+    {"familyId": "f3", "cwe": null, "weakness": "Information Disclosure", "endpoints": []}
+   ]},
+   "findings": [
+    {"id": "1", "findingId": "F-1", "familyId": "f1", "endpoint": "http://127.0.0.1:9090/VulnerableApp/SQLInjection/LEVEL_1", "method": "GET"},
+    {"id": "2", "findingId": "F-2", "familyId": "f1", "endpoint": "http://127.0.0.1:9090/VulnerableApp/SQLInjection/LEVEL_1", "method": "GET"},
+    {"id": "3", "findingId": "F-3", "familyId": "f2", "endpoint": "/VulnerableApp/XSS/LEVEL_1, /VulnerableApp/XSS/LEVEL_2", "method": "POST"},
+    {"id": "4", "findingId": "F-4", "familyId": "missing", "endpoint": "/VulnerableApp/Orphan/LEVEL_1", "method": "GET"}
+   ]
+  },
+  {
+   "scan": {"assessmentId": "bbbb2222-0000-0000-0000-000000000002", "status": "completed"},
+   "target": {"targetId": "t2", "url": "http://127.0.0.1:9090/VulnerableApp"},
+   "report": {"families": []},
+   "findings": []
+  }
+ ]
+}
