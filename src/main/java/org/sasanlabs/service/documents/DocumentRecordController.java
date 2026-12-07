@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import javax.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -36,7 +36,8 @@ public class DocumentRecordController {
     }
 
     @GetMapping("/mine")
-    public List<String> mine(@RequestHeader("X-User-Id") String userId) {
+    public List<String> mine(HttpSession session) {
+        String userId = (String) session.getAttribute("userId");
         List<String> bodies = new ArrayList<>();
         for (DocumentRecord record : records.values()) {
             if (record.owner.equals(userId)) {
